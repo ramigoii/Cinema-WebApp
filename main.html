@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramina Cinema</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0f17;
+            color: #f0f4fa;
+        }
+        .site-wrapper {
+            display: flex;
+            flex-direction: column;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo h1 {
+            font-weight: 700;
+            font-size: 28px;
+            background: linear-gradient(135deg, #f9d976, #f39f86, #df5b7a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo span {
+            font-size: 14px;
+            color: #9aa4bf;
+            margin-left: 8px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #ced4e2;
+            text-decoration: none;
+        }
+        .nav-links a:hover {
+            color: white;
+        }
+        .user-actions {
+            display: flex;
+            gap: 16px;
+        }
+        .user-actions a {
+            color: #ced4e2;
+            background: rgba(255,255,255,0.03);
+            padding: 8px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .user-actions a:first-child {
+            background: #fff;
+            color: #0b0f17;
+        }
+        .ad-marquee {
+            background: linear-gradient(145deg, #1f2538, #131a2c);
+            border-radius: 40px;
+            margin: 40px 0 30px;
+            padding: 30px 40px;
+            border: 1px solid rgba(255,215,150,0.15);
+        }
+        .ad-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .ad-header h3 {
+            font-size: 20px;
+            background: rgba(255,255,255,0.04);
+            padding: 6px 20px;
+            border-radius: 60px;
+            color: #fbcb8a;
+        }
+        .ad-controls {
+            display: flex;
+            gap: 12px;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+        .ad-controls button {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,215,150,0.2);
+            color: #f0e6d5;
+            font-size: 14px;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ad-controls button:hover {
+            background: #ffd966;
+            color: #0b0f17;
+        }
+        .ad-spot {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: rgba(0,0,0,0.35);
+            border-radius: 28px;
+            padding: 20px 30px;
+            margin-top: 12px;
+            border: 1px solid rgba(255,215,150,0.3);
+            flex-wrap: wrap;
+        }
+        .ad-poster img {
+            width: 100px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 2px solid rgba(255,200,120,0.5);
+        }
+        .ad-text h4 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(to right, #ffddaa, #ffb77c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .ad-text p {
+            color: #b7c2da;
+            font-size: 18px;
+        }
+        .ad-badge {
+            background: #e65c4b;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: white;
+            display: inline-block;
+        }
+        .featured-section {
+            margin: 40px 0 30px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+        .section-header h2 {
+            font-size: 26px;
+            font-weight: 600;
+        }
+        .movie-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: space-between;
+        }
+        .movie-card {
+            flex: 1 1 180px;
+            min-width: 160px;
+            background: #141b2b;
+            border-radius: 28px;
+            padding: 18px 12px 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+        .movie-card:hover {
+            transform: translateY(-6px);
+            border-color: #ffb97870;
+        }
+        .card-poster img {
+            width: 100%;
+            max-width: 160px;
+            height: auto;
+            aspect-ratio: 2/3;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 1px solid #ffc28560;
+        }
+        .movie-card h4 {
+            font-size: 20px;
+            margin: 10px 0 6px;
+        }
+        .meta {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            color: #99a6c2;
+            font-size: 14px;
+        }
+        .rating {
+            color: #ffb054;
+        }
+        .btn-outline {
+            border: 1px solid #ffc285;
+            color: #ffc285;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 13px;
+            display: inline-block;
+            margin-top: 12px;
+        }
+        .quick-links {
+            display: flex;
+            justify-content: space-between;
+            background: #0f1622dd;
+            border-radius: 50px;
+            padding: 14px 24px;
+            margin: 45px 0 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .quick-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #b1c0dc;
+        }
+        .main-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 30px 0 40px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            color: #7a86a3;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+<div class="site-wrapper">
+    <header class="main-header">
+        <div class="logo">
+            <h1>CINEMA </h1>
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Movies</a>
+            <a href="#">Showtimes</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="user-actions">
+            <a href="#">Sign in</a>
+            <a href="#">Register</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="ad-marquee">
+            <div class="ad-header">
+                <h3><i class="fas fa-crown"></i> EXCLUSIVE</h3>
+                <div class="ad-controls">
+                    <button id="hideAd"><i class="fas fa-eye-slash"></i> hide</button>
+                    <button id="showAd"><i class="fas fa-eye"></i> show</button>
+                    <button id="fadeOutAd"><i class="fas fa-smile-wink"></i> fadeOut</button>
+                    <button id="fadeInAd"><i class="fas fa-smile"></i> fadeIn</button>
+                    <button id="fadeToHalf"><i class="fas fa-adjust"></i> fadeTo(0.4)</button>
+                    <button id="fadeToFull"><i class="fas fa-sun"></i> fadeTo(1)</button>
+                    <button id="slideUpAd"><i class="fas fa-chevron-up"></i> slideUp</button>
+                    <button id="slideDownAd"><i class="fas fa-chevron-down"></i> slideDown</button>
+                    <button id="animateAd"><i class="fas fa-magic"></i> animate</button>
+                    <button id="stopAd"><i class="fas fa-stop"></i> stop</button>
+                </div>
+            </div>
+            <div id="advertisementBox" class="ad-spot">
+                <div class="ad-poster">
+                    <img src="https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Dune">
+                </div>
+                <div class="ad-text">
+                    <h4>DUNE: PART TWO</h4>
+                    <p>IMAX · 4DX · early access <span class="ad-badge">20% OFF</span></p>
+                </div>
+                <div style="margin-left: auto;">
+                    <i class="fas fa-star" style="color: gold; font-size: 28px;"></i>
+                    <i class="fas fa-star" style="color: gold; font-size: 28px;"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="featured-section">
+            <div class="section-header">
+                <h2>🎬 Now showing</h2>
+                <span>View all <i class="fas fa-arrow-right"></i></span>
+            </div>
+            <div class="movie-grid">
+                <div class="movie-card">
+                    <div class="card-poster"><img src="https://m.media-amazon.com/images/M/MV5BMTY0N2MzODctY2ExYy00OWYxLTkyNDItMTVhZGIxZjliZjU5XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Godzilla x Kong"></div>
+                    <h4>Godzilla x Kong</h4>
+                    <div class="meta"><span>2h 15m</span> <span class="rating"><i class="fas fa-star"></i> 8.4</span></div>
+                    <div class="btn-outline">Action</div>
+                </div>
+                <div class="movie-card">
+                    <div class="card-poster"><img src="https://upload.wikimedia.org/wikipedia/en/7/7f/Kung_Fu_Panda_4_poster.jpg" alt="Kung Fu Panda 4"></div>
+                    <h4>Kung Fu Panda 4</h4>
+                    <div class="meta"><span>1h 40m</span> <span class="rating"><i class="fas fa-star"></i> 7.9</span></div>
+                    <div class="btn-outline">Animation</div>
+                </div>
+                <div class="movie-card">
+                    <div class="card-poster"><img src="https://m.media-amazon.com/images/M/MV5BZjNhMzU5MjgtY2VhMC00NzZmLTk1YTEtMDc5OGU1OWJiMTE4XkEyXkFqcGc@._V1_.jpg" alt="Ghostbusters"></div>
+                    <h4>Ghostbusters</h4>
+                    <div class="meta"><span>1h 55m</span> <span class="rating"><i class="fas fa-star"></i> 7.2</span></div>
+                    <div class="btn-outline">Comedy</div>
+                </div>
+                <div class="movie-card">
+                    <div class="card-poster"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/94/The_Creator_2023_poster.jpg/250px-The_Creator_2023_poster.jpg" alt="The Creator"></div>
+                    <h4>The Creator</h4>
+                    <div class="meta"><span>2h 13m</span> <span class="rating"><i class="fas fa-star"></i> 8.0</span></div>
+                    <div class="btn-outline">Sci-Fi</div>
+                </div>
+                <div class="movie-card">
+                    <div class="card-poster"><img src="https://preview.redd.it/anyone-but-you-review-v0-gdvfwogtiz7c1.jpeg?auto=webp&s=8c6a1a77fdf6ff94a299fb86792624530d2096f5" alt="Anyone But You"></div>
+                    <h4>Anyone But You</h4>
+                    <div class="meta"><span>1h 50m</span> <span class="rating"><i class="fas fa-star"></i> 7.5</span></div>
+                    <div class="btn-outline">Romance</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-links">
+            <div class="quick-item"><i class="fas fa-ticket-alt fa-xl" style="color:#f7b267;"></i> BOOK NOW</div>
+            <div class="quick-item"><i class="fas fa-popcorn fa-xl" style="color:#f7b267;"></i> SNACKS</div>
+            <div class="quick-item"><i class="fas fa-gift fa-xl" style="color:#f7b267;"></i> LOYALTY</div>
+            <div class="quick-item"><i class="fas fa-phone-alt fa-xl" style="color:#f7b267;"></i> CONTACT</div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <span>© 2025 Tleubai Ramina</span>
+        <span><i class="fab fa-instagram"></i>  <i class="fab fa-x-twitter"></i>  <i class="fab fa-tiktok"></i></span>
+    </footer>
+</div>
+
+<script>
+$(document).ready(function(){
+    const $ad = $('#advertisementBox');
+    $('#hideAd').click(function(){ $ad.hide(); });
+    $('#showAd').click(function(){ $ad.show(); });
+    $('#fadeOutAd').click(function(){ $ad.fadeOut(400); });
+    $('#fadeInAd').click(function(){ $ad.fadeIn(500); });
+    $('#fadeToHalf').click(function(){ $ad.fadeTo(300, 0.4); });
+    $('#fadeToFull').click(function(){ $ad.fadeTo(200, 1.0); });
+    $('#slideUpAd').click(function(){ $ad.slideUp(500); });
+    $('#slideDownAd').click(function(){ $ad.slideDown(500); });
+    $('#animateAd').click(function(){
+        $ad.stop(true).animate({
+            marginLeft: '30px',
+            paddingTop: '35px',
+            paddingBottom: '35px'
+        }, 400).animate({
+            marginLeft: '0px',
+            paddingTop: '20px',
+            paddingBottom: '20px'
+        }, 400);
+    });
+    $('#stopAd').click(function(){ $ad.stop(true); });
+});
+</script>
+</body>
+</html>
